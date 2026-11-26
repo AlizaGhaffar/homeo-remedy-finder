@@ -1,0 +1,204 @@
+chapter,rubric,remedy,grade
+MIND,Anxiety,Smp-alp.,1
+MIND,Anxiety,Smp-bet.,3
+MIND,Anxiety,Smp-del.,2
+MIND,Anxiety,Smp-zet.,1
+MIND,Anxiety,Smp-the.,3
+MIND,Anxiety,Smp-kap.,2
+MIND,Anxiety,Smp-mu.,1
+MIND,Anxiety > night,Smp-bet.,2
+MIND,Anxiety > night,Smp-del.,1
+MIND,Anxiety > night,Smp-eps.,3
+MIND,Anxiety > night,Smp-eta.,2
+MIND,Anxiety > night,Smp-iot.,1
+MIND,Anxiety > night,Smp-lam.,3
+MIND,Irritability,Smp-alp.,1
+MIND,Irritability,Smp-gam.,3
+MIND,Irritability,Smp-eps.,2
+MIND,Irritability,Smp-eta.,1
+MIND,Irritability,Smp-the.,3
+MIND,Irritability,Smp-kap.,2
+MIND,Irritability,Smp-mu.,1
+MIND,Irritability > morning,Smp-bet.,2
+MIND,Irritability > morning,Smp-del.,1
+MIND,Irritability > morning,Smp-zet.,3
+MIND,Irritability > morning,Smp-the.,2
+MIND,Irritability > morning,Smp-kap.,1
+MIND,Irritability > morning,Smp-lam.,3
+MIND,Weeping > easily,Smp-bet.,1
+MIND,Weeping > easily,Smp-gam.,3
+MIND,Weeping > easily,Smp-eps.,2
+MIND,Weeping > easily,Smp-eta.,1
+MIND,Weeping > easily,Smp-iot.,3
+MIND,Weeping > easily,Smp-lam.,2
+MIND,Fear > of being alone,Smp-alp.,3
+MIND,Fear > of being alone,Smp-gam.,2
+MIND,Fear > of being alone,Smp-eps.,1
+MIND,Fear > of being alone,Smp-zet.,3
+MIND,Fear > of being alone,Smp-the.,2
+MIND,Fear > of being alone,Smp-kap.,1
+MIND,Fear > of being alone,Smp-mu.,3
+MIND,Restlessness,Smp-bet.,1
+MIND,Restlessness,Smp-del.,3
+MIND,Restlessness,Smp-zet.,2
+MIND,Restlessness,Smp-the.,1
+MIND,Restlessness,Smp-iot.,3
+MIND,Restlessness,Smp-lam.,2
+HEAD,Pain,Smp-alp.,3
+HEAD,Pain,Smp-gam.,2
+HEAD,Pain,Smp-eps.,1
+HEAD,Pain,Smp-eta.,3
+HEAD,Pain,Smp-iot.,2
+HEAD,Pain,Smp-lam.,1
+HEAD,Pain,Smp-mu.,3
+HEAD,Pain > morning,Smp-alp.,2
+HEAD,Pain > morning,Smp-gam.,1
+HEAD,Pain > morning,Smp-del.,3
+HEAD,Pain > morning,Smp-zet.,2
+HEAD,Pain > morning,Smp-the.,1
+HEAD,Pain > morning,Smp-kap.,3
+HEAD,Pain > morning,Smp-mu.,2
+HEAD,Pain > forehead,Smp-bet.,3
+HEAD,Pain > forehead,Smp-del.,2
+HEAD,Pain > forehead,Smp-zet.,1
+HEAD,Pain > forehead,Smp-eta.,3
+HEAD,Pain > forehead,Smp-iot.,2
+HEAD,Pain > forehead,Smp-lam.,1
+HEAD,Pain > temples > right,Smp-alp.,2
+HEAD,Pain > temples > right,Smp-gam.,1
+HEAD,Pain > temples > right,Smp-eps.,3
+HEAD,Pain > temples > right,Smp-eta.,2
+HEAD,Pain > temples > right,Smp-iot.,1
+HEAD,Pain > temples > right,Smp-kap.,3
+HEAD,Pain > temples > right,Smp-mu.,2
+HEAD,Pain > better from cold applications,Smp-alp.,1
+HEAD,Pain > better from cold applications,Smp-bet.,3
+HEAD,Pain > better from cold applications,Smp-del.,2
+HEAD,Pain > better from cold applications,Smp-zet.,1
+HEAD,Pain > better from cold applications,Smp-the.,3
+HEAD,Pain > better from cold applications,Smp-kap.,2
+HEAD,Pain > better from cold applications,Smp-mu.,1
+HEAD,Heat,Smp-bet.,2
+HEAD,Heat,Smp-del.,1
+HEAD,Heat,Smp-eps.,3
+HEAD,Heat,Smp-eta.,2
+HEAD,Heat,Smp-iot.,1
+HEAD,Heat,Smp-lam.,3
+EYE,Burning,Smp-alp.,1
+EYE,Burning,Smp-gam.,3
+EYE,Burning,Smp-eps.,2
+EYE,Burning,Smp-eta.,1
+EYE,Burning,Smp-the.,3
+EYE,Burning,Smp-kap.,2
+EYE,Burning,Smp-mu.,1
+NOSE,Coryza,Smp-bet.,2
+NOSE,Coryza,Smp-del.,1
+NOSE,Coryza,Smp-zet.,3
+NOSE,Coryza,Smp-the.,2
+NOSE,Coryza,Smp-kap.,1
+NOSE,Coryza,Smp-lam.,3
+THROAT,Pain > on swallowing,Smp-bet.,1
+THROAT,Pain > on swallowing,Smp-gam.,3
+THROAT,Pain > on swallowing,Smp-eps.,2
+THROAT,Pain > on swallowing,Smp-eta.,1
+THROAT,Pain > on swallowing,Smp-iot.,3
+THROAT,Pain > on swallowing,Smp-lam.,2
+STOMACH,Nausea,Smp-alp.,3
+STOMACH,Nausea,Smp-gam.,2
+STOMACH,Nausea,Smp-eps.,1
+STOMACH,Nausea,Smp-zet.,3
+STOMACH,Nausea,Smp-the.,2
+STOMACH,Nausea,Smp-kap.,1
+STOMACH,Nausea,Smp-mu.,3
+STOMACH,Nausea > morning,Smp-bet.,1
+STOMACH,Nausea > morning,Smp-del.,3
+STOMACH,Nausea > morning,Smp-zet.,2
+STOMACH,Nausea > morning,Smp-the.,1
+STOMACH,Nausea > morning,Smp-iot.,3
+STOMACH,Nausea > morning,Smp-lam.,2
+STOMACH,Thirst > large quantities,Smp-alp.,3
+STOMACH,Thirst > large quantities,Smp-gam.,2
+STOMACH,Thirst > large quantities,Smp-eps.,1
+STOMACH,Thirst > large quantities,Smp-eta.,3
+STOMACH,Thirst > large quantities,Smp-iot.,2
+STOMACH,Thirst > large quantities,Smp-lam.,1
+STOMACH,Thirst > large quantities,Smp-mu.,3
+STOMACH,Thirstless,Smp-alp.,2
+STOMACH,Thirstless,Smp-gam.,1
+STOMACH,Thirstless,Smp-del.,3
+STOMACH,Thirstless,Smp-zet.,2
+STOMACH,Thirstless,Smp-the.,1
+STOMACH,Thirstless,Smp-kap.,3
+STOMACH,Thirstless,Smp-mu.,2
+ABDOMEN,Pain > cramping,Smp-bet.,3
+ABDOMEN,Pain > cramping,Smp-del.,2
+ABDOMEN,Pain > cramping,Smp-zet.,1
+ABDOMEN,Pain > cramping,Smp-eta.,3
+ABDOMEN,Pain > cramping,Smp-iot.,2
+ABDOMEN,Pain > cramping,Smp-lam.,1
+CHEST,Palpitation,Smp-alp.,2
+CHEST,Palpitation,Smp-gam.,1
+CHEST,Palpitation,Smp-eps.,3
+CHEST,Palpitation,Smp-eta.,2
+CHEST,Palpitation,Smp-iot.,1
+CHEST,Palpitation,Smp-kap.,3
+CHEST,Palpitation,Smp-mu.,2
+BACK,Pain > lumbar region,Smp-alp.,1
+BACK,Pain > lumbar region,Smp-bet.,3
+BACK,Pain > lumbar region,Smp-del.,2
+BACK,Pain > lumbar region,Smp-zet.,1
+BACK,Pain > lumbar region,Smp-the.,3
+BACK,Pain > lumbar region,Smp-kap.,2
+BACK,Pain > lumbar region,Smp-mu.,1
+EXTREMITIES,Cold > feet,Smp-bet.,2
+EXTREMITIES,Cold > feet,Smp-del.,1
+EXTREMITIES,Cold > feet,Smp-eps.,3
+EXTREMITIES,Cold > feet,Smp-eta.,2
+EXTREMITIES,Cold > feet,Smp-iot.,1
+EXTREMITIES,Cold > feet,Smp-lam.,3
+SLEEP,Sleeplessness,Smp-alp.,1
+SLEEP,Sleeplessness,Smp-gam.,3
+SLEEP,Sleeplessness,Smp-eps.,2
+SLEEP,Sleeplessness,Smp-eta.,1
+SLEEP,Sleeplessness,Smp-the.,3
+SLEEP,Sleeplessness,Smp-kap.,2
+SLEEP,Sleeplessness,Smp-mu.,1
+SLEEP,Sleeplessness > after midnight,Smp-bet.,2
+SLEEP,Sleeplessness > after midnight,Smp-del.,1
+SLEEP,Sleeplessness > after midnight,Smp-zet.,3
+SLEEP,Sleeplessness > after midnight,Smp-the.,2
+SLEEP,Sleeplessness > after midnight,Smp-kap.,1
+SLEEP,Sleeplessness > after midnight,Smp-lam.,3
+FEVER,Heat > afternoon,Smp-bet.,1
+FEVER,Heat > afternoon,Smp-gam.,3
+FEVER,Heat > afternoon,Smp-eps.,2
+FEVER,Heat > afternoon,Smp-eta.,1
+FEVER,Heat > afternoon,Smp-iot.,3
+FEVER,Heat > afternoon,Smp-lam.,2
+SKIN,Itching,Smp-alp.,3
+SKIN,Itching,Smp-gam.,2
+SKIN,Itching,Smp-eps.,1
+SKIN,Itching,Smp-zet.,3
+SKIN,Itching,Smp-the.,2
+SKIN,Itching,Smp-kap.,1
+SKIN,Itching,Smp-mu.,3
+GENERALITIES,Worse from cold,Smp-bet.,1
+GENERALITIES,Worse from cold,Smp-del.,3
+GENERALITIES,Worse from cold,Smp-zet.,2
+GENERALITIES,Worse from cold,Smp-the.,1
+GENERALITIES,Worse from cold,Smp-iot.,3
+GENERALITIES,Worse from cold,Smp-lam.,2
+GENERALITIES,Better from warmth,Smp-alp.,3
+GENERALITIES,Better from warmth,Smp-gam.,2
+GENERALITIES,Better from warmth,Smp-eps.,1
+GENERALITIES,Better from warmth,Smp-eta.,3
+GENERALITIES,Better from warmth,Smp-iot.,2
+GENERALITIES,Better from warmth,Smp-lam.,1
+GENERALITIES,Better from warmth,Smp-mu.,3
+GENERALITIES,Worse from motion,Smp-alp.,2
+GENERALITIES,Worse from motion,Smp-gam.,1
+GENERALITIES,Worse from motion,Smp-del.,3
+GENERALITIES,Worse from motion,Smp-zet.,2
+GENERALITIES,Worse from motion,Smp-the.,1
+GENERALITIES,Worse from motion,Smp-kap.,3
+GENERALITIES,Worse from motion,Smp-mu.,2

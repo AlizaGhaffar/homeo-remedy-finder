@@ -1,0 +1,7 @@
+{
+  "name": "SAMPLE dataset (fictional - not real Kent or Boericke data)",
+  "is_sample": true,
+  "remedies": "SAMPLE_remedies.csv",
+  "kent_rubrics": "SAMPLE_kent_rubrics.csv",
+  "materia_medica": "SAMPLE_boericke.json"
+}

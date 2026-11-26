@@ -1,11 +1,11 @@
 # CLAUDE.md: Homeopathy Repertorization Tool
 
 ## Project
-Decision-support web app for a homeopathy doctor. She enters a patient's symptoms, selects matching rubrics from Kent's Repertory, and the system returns the top 8 remedies ranked by score, with star rating and % match. Boericke's Materia Medica is shown as reference text per remedy. The doctor makes the final prescription. The tool never prescribes.
+Decision-support web app for a homeopathy doctor. She enters a patient's symptoms, selects matching rubrics from the repertory (Repertorium Publicum: Kent's Repertory plus later additions), and the system returns the top 8 remedies ranked by score, with star rating and % match. Boericke's Materia Medica is shown as reference text per remedy. The doctor makes the final prescription. The tool never prescribes.
 
 ## Hard constraints
 - NO AI/LLM/ML anywhere. All logic is deterministic and rule-based.
-- Never invent or guess repertory/materia medica data. Only load data from files I provide. Sample seed data must be clearly labeled SAMPLE.
+- Never invent or guess repertory/materia medica data. Only load data from files I provide, or from the approved source: the OOREP dump (repertory "publicum" + Boericke's Pocket Manual 1906), converted by backend/app/importers/oorep.py. Rows that cannot be linked exactly are left out and reported, never guessed. Sample seed data must be clearly labeled SAMPLE.
 - Scoring logic must be pure functions, separate from UI and DB code.
 
 ## Tech stack
@@ -13,7 +13,7 @@ Decision-support web app for a homeopathy doctor. She enters a patient's symptom
 - Frontend: Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
 - Frontend talks to backend only via REST API. Scoring logic lives ONLY in the backend, never duplicated in the frontend.
 - API contract: FastAPI auto-generates OpenAPI; frontend uses generated TypeScript types from it. No hand-written duplicate types.
-- Auth: email/password login, protected routes, session expiry.
+- No login, local-only (127.0.0.1). Single user on the doctor's own computer; no patient data is stored.
 - Monorepo layout: /backend and /frontend
 - Frontend tests: Vitest + React Testing Library; one Playwright e2e test for the main flow (search -> select rubrics -> see top 8).
 

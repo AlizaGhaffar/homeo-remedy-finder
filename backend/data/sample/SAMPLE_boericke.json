@@ -1,0 +1,209 @@
+{
+  "source": "SAMPLE placeholder text - NOT Boericke's Materia Medica",
+  "remedies": [
+    {
+      "abbrev": "Smp-alp.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Alpha is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-bet.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Beta is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-gam.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Gamma is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-del.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Delta is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-eps.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Epsilon is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-zet.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Zeta is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-eta.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Eta is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-the.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Theta is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-iot.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Iota is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-kap.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Kappa is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-lam.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Lambda is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    },
+    {
+      "abbrev": "Smp-mu.",
+      "sections": [
+        {
+          "heading": "About this SAMPLE entry",
+          "body": "SAMPLE Remedy Mu is a fictional remedy used only to demonstrate the app. Real text from Boericke's Materia Medica will appear here once the real data is loaded."
+        },
+        {
+          "heading": "Mind",
+          "body": "SAMPLE placeholder text."
+        },
+        {
+          "heading": "Modalities",
+          "body": "SAMPLE placeholder text."
+        }
+      ]
+    }
+  ]
+}

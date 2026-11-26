@@ -1,0 +1,552 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Homeopathy Repertorization API",
+    "description": "Deterministic Kent repertorization. Decision support only; the doctor makes the prescription.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/rubrics/search": {
+      "get": {
+        "tags": [
+          "repertory"
+        ],
+        "summary": "Search",
+        "description": "Find rubrics whose path contains every word of q.",
+        "operationId": "search_api_rubrics_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RubricOut"
+                  },
+                  "title": "Response Search Api Rubrics Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/repertorize": {
+      "post": {
+        "tags": [
+          "repertory"
+        ],
+        "summary": "Repertorize",
+        "description": "Score the selected rubrics and return the top remedies.",
+        "operationId": "repertorize_api_repertorize_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RepertorizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RepertorizeResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/remedies/search": {
+      "get": {
+        "tags": [
+          "repertory"
+        ],
+        "summary": "Remedy Search",
+        "description": "Find remedies by name or abbreviation (declared before /remedies/{remedy_id}).",
+        "operationId": "remedy_search_api_remedies_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "title": "Q"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RemedyOut"
+                  },
+                  "title": "Response Remedy Search Api Remedies Search Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/remedies/{remedy_id}": {
+      "get": {
+        "tags": [
+          "repertory"
+        ],
+        "summary": "Remedy Detail",
+        "description": "Return a remedy with its materia medica sections.",
+        "operationId": "remedy_detail_api_remedies__remedy_id__get",
+        "parameters": [
+          {
+            "name": "remedy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Remedy Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemedyDetailOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dataset": {
+      "get": {
+        "tags": [
+          "repertory"
+        ],
+        "summary": "Dataset",
+        "description": "Return info about the loaded dataset (null if none loaded).",
+        "operationId": "dataset_api_dataset_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/DatasetOut"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Dataset Api Dataset Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "health"
+        ],
+        "summary": "Health",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Api Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DatasetOut": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "is_sample": {
+            "type": "boolean",
+            "title": "Is Sample"
+          },
+          "loaded_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Loaded At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "is_sample",
+          "loaded_at"
+        ],
+        "title": "DatasetOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MateriaMedicaSectionOut": {
+        "properties": {
+          "heading": {
+            "type": "string",
+            "title": "Heading"
+          },
+          "body": {
+            "type": "string",
+            "title": "Body"
+          }
+        },
+        "type": "object",
+        "required": [
+          "heading",
+          "body"
+        ],
+        "title": "MateriaMedicaSectionOut"
+      },
+      "RemedyDetailOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "abbrev": {
+            "type": "string",
+            "title": "Abbrev"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/MateriaMedicaSectionOut"
+            },
+            "type": "array",
+            "title": "Sections"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "abbrev",
+          "name",
+          "sections"
+        ],
+        "title": "RemedyDetailOut"
+      },
+      "RemedyOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "abbrev": {
+            "type": "string",
+            "title": "Abbrev",
+            "description": "Kent abbreviation, e.g. 'Bell.'"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "abbrev",
+          "name"
+        ],
+        "title": "RemedyOut"
+      },
+      "RemedyResultOut": {
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "remedy_id": {
+            "type": "integer",
+            "title": "Remedy Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "max_possible": {
+            "type": "integer",
+            "title": "Max Possible"
+          },
+          "match_percent": {
+            "type": "number",
+            "title": "Match Percent"
+          },
+          "covered": {
+            "type": "integer",
+            "title": "Covered"
+          },
+          "selected": {
+            "type": "integer",
+            "title": "Selected"
+          },
+          "coverage": {
+            "type": "number",
+            "title": "Coverage"
+          },
+          "stars": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 1.0,
+            "title": "Stars"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rank",
+          "remedy_id",
+          "name",
+          "score",
+          "max_possible",
+          "match_percent",
+          "covered",
+          "selected",
+          "coverage",
+          "stars"
+        ],
+        "title": "RemedyResultOut"
+      },
+      "RepertorizeRequest": {
+        "properties": {
+          "rubrics": {
+            "items": {
+              "$ref": "#/components/schemas/SelectedRubricIn"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Rubrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "rubrics"
+        ],
+        "title": "RepertorizeRequest"
+      },
+      "RepertorizeResponse": {
+        "properties": {
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RemedyResultOut"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "selected_count": {
+            "type": "integer",
+            "title": "Selected Count"
+          },
+          "max_possible": {
+            "type": "integer",
+            "title": "Max Possible"
+          }
+        },
+        "type": "object",
+        "required": [
+          "results",
+          "selected_count",
+          "max_possible"
+        ],
+        "title": "RepertorizeResponse"
+      },
+      "RubricOut": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "chapter": {
+            "type": "string",
+            "title": "Chapter"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "description": "Full rubric path, e.g. 'HEAD > Pain > morning'"
+          },
+          "remedy_count": {
+            "type": "integer",
+            "title": "Remedy Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "chapter",
+          "path",
+          "remedy_count"
+        ],
+        "title": "RubricOut"
+      },
+      "SelectedRubricIn": {
+        "properties": {
+          "rubric_id": {
+            "type": "integer",
+            "title": "Rubric Id"
+          },
+          "weight": {
+            "type": "integer",
+            "maximum": 3.0,
+            "minimum": 1.0,
+            "title": "Weight",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "rubric_id"
+        ],
+        "title": "SelectedRubricIn"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
