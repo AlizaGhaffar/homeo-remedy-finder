@@ -22,6 +22,27 @@ shows the **top 8 remedies** with a score, % match, coverage and a 1–5 star ra
 > ⚠️ The bundled `data/sample` files are **SAMPLE (fictional) data** for tests. While they are
 > loaded, the app shows a yellow "SAMPLE DATA" banner.
 
+## Features
+
+- **Rubric search** by symptom words, or a whole sentence in English or Roman Urdu
+  (e.g. `raat ko ghabrahat aur pyaas bohat`).
+- **Importance control** (Normal / Important / Very important) for each chosen symptom.
+- **Live top-8 ranking** with score, % match, coverage bar and 1–5 stars.
+- **Remedy lookup** by name or abbreviation (e.g. `Bell.`) with Boericke's text.
+- **Print / Save as PDF** of the chosen symptoms and results, with a medical disclaimer.
+- **One-click start** on Windows (`Start Remedy Finder.bat`); works on a tablet-sized screen.
+
+## Quick start
+
+```bash
+git clone https://github.com/AlizaGhaffar/homeo-remedy-finder.git
+cd homeo-remedy-finder
+```
+
+Then follow [Setup](#setup-first-time), [Loading the real data](#loading-the-real-data)
+and [Run](#run) below. The repertory data itself is **not** in this repository; you
+download and convert it once on your own computer.
+
 ## How scoring works
 
 Source of truth: [`CLAUDE.md`](CLAUDE.md). Implemented as pure functions in
@@ -189,6 +210,17 @@ load the same way: `python -m app.importers load path/to/dataset.json`.
 Every import checks every row first. If anything is wrong it changes nothing and reports the
 line. Otherwise it replaces all repertory data in one transaction. To go back to the SAMPLE
 data, run `python -m app.importers load-sample`.
+
+## Data licenses
+
+- Repertorium Publicum: © V. Polony 2008, GPL v3 (via [OOREP](https://github.com/nondeterministic/oorep)).
+- Boericke's *Pocket Manual of Homoeopathic Materia Medica* (1906): public domain.
+- This data is downloaded by each user and is not stored in this repository.
+
+## Medical disclaimer
+
+This software is a reference aid for qualified practitioners. It does not diagnose,
+treat or prescribe. Every result must be judged by the doctor.
 
 ## Security notes
 
