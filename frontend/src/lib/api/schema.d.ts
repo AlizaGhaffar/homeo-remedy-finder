@@ -13,7 +13,7 @@ export interface paths {
         };
         /**
          * Search
-         * @description Find rubrics whose path contains every word of q.
+         * @description Find rubrics for each symptom in q (keywords or a sentence, English or Roman Urdu).
          */
         get: operations["search_api_rubrics_search_get"];
         put?: never;
@@ -223,6 +223,14 @@ export interface components {
             /** Remedy Count */
             remedy_count: number;
         };
+        /** RubricSearchOut */
+        RubricSearchOut: {
+            /**
+             * Parts
+             * @description One entry per symptom in the sentence
+             */
+            parts: components["schemas"]["SymptomPartOut"][];
+        };
         /** SelectedRubricIn */
         SelectedRubricIn: {
             /** Rubric Id */
@@ -232,6 +240,31 @@ export interface components {
              * @default 1
              */
             weight: number;
+        };
+        /** SymptomPartOut */
+        SymptomPartOut: {
+            /**
+             * Text
+             * @description This part of the typed sentence, as typed
+             */
+            text: string;
+            /**
+             * Words
+             * @description Repertory words searched for, after the word list
+             */
+            words: string[];
+            /**
+             * Unknown Words
+             * @description Words found in no rubric (left out)
+             */
+            unknown_words: string[];
+            /**
+             * All Words Matched
+             * @description False: no rubric has every word; closest shown
+             */
+            all_words_matched: boolean;
+            /** Rubrics */
+            rubrics: components["schemas"]["RubricOut"][];
         };
         /** ValidationError */
         ValidationError: {
@@ -272,7 +305,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["RubricOut"][];
+                    "application/json": components["schemas"]["RubricSearchOut"];
                 };
             };
             /** @description Validation Error */

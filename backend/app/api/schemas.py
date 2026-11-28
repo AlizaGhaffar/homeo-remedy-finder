@@ -16,6 +16,18 @@ class RubricOut(BaseModel):
     remedy_count: int
 
 
+class SymptomPartOut(BaseModel):
+    text: str = Field(description="This part of the typed sentence, as typed")
+    words: list[str] = Field(description="Repertory words searched for, after the word list")
+    unknown_words: list[str] = Field(description="Words found in no rubric (left out)")
+    all_words_matched: bool = Field(description="False: no rubric has every word; closest shown")
+    rubrics: list[RubricOut]
+
+
+class RubricSearchOut(BaseModel):
+    parts: list[SymptomPartOut] = Field(description="One entry per symptom in the sentence")
+
+
 class RemedyOut(BaseModel):
     id: int
     abbrev: str = Field(description="Kent abbreviation, e.g. 'Bell.'")

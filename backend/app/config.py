@@ -1,6 +1,7 @@
 """Application settings loaded from environment variables / .env."""
 
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -16,6 +17,10 @@ class Settings(BaseSettings):
     star_thresholds: list[float] = [20.0, 40.0, 60.0, 80.0]
     top_n: int = 8
     search_limit: int = 50
+    # Word list that turns everyday / Roman Urdu words into repertory words.
+    vocabulary_path: Path = Path(__file__).resolve().parents[1] / "data" / "vocabulary.csv"
+    # At most this many symptoms are searched from one typed sentence.
+    max_symptom_parts: int = 8
 
     @field_validator("star_thresholds")
     @classmethod

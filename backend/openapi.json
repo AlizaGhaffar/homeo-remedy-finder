@@ -12,7 +12,7 @@
           "repertory"
         ],
         "summary": "Search",
-        "description": "Find rubrics whose path contains every word of q.",
+        "description": "Find rubrics for each symptom in q (keywords or a sentence, English or Roman Urdu).",
         "operationId": "search_api_rubrics_search_get",
         "parameters": [
           {
@@ -21,7 +21,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "maxLength": 200,
+              "maxLength": 500,
               "title": "Q"
             }
           }
@@ -32,11 +32,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/RubricOut"
-                  },
-                  "title": "Response Search Api Rubrics Search Get"
+                  "$ref": "#/components/schemas/RubricSearchOut"
                 }
               }
             }
@@ -487,6 +483,23 @@
         ],
         "title": "RubricOut"
       },
+      "RubricSearchOut": {
+        "properties": {
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/SymptomPartOut"
+            },
+            "type": "array",
+            "title": "Parts",
+            "description": "One entry per symptom in the sentence"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parts"
+        ],
+        "title": "RubricSearchOut"
+      },
       "SelectedRubricIn": {
         "properties": {
           "rubric_id": {
@@ -506,6 +519,52 @@
           "rubric_id"
         ],
         "title": "SelectedRubricIn"
+      },
+      "SymptomPartOut": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "This part of the typed sentence, as typed"
+          },
+          "words": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Words",
+            "description": "Repertory words searched for, after the word list"
+          },
+          "unknown_words": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unknown Words",
+            "description": "Words found in no rubric (left out)"
+          },
+          "all_words_matched": {
+            "type": "boolean",
+            "title": "All Words Matched",
+            "description": "False: no rubric has every word; closest shown"
+          },
+          "rubrics": {
+            "items": {
+              "$ref": "#/components/schemas/RubricOut"
+            },
+            "type": "array",
+            "title": "Rubrics"
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "words",
+          "unknown_words",
+          "all_words_matched",
+          "rubrics"
+        ],
+        "title": "SymptomPartOut"
       },
       "ValidationError": {
         "properties": {

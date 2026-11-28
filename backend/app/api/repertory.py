@@ -16,23 +16,44 @@ from app.api.schemas import (
     RepertorizeRequest,
     RepertorizeResponse,
     RubricOut,
+    RubricSearchOut,
+    SymptomPartOut,
 )
 from app.models import DatasetInfo, Remedy
 from app.scoring.engine import SelectedRubric, max_possible
+from app.services.phrases import load_vocabulary
 from app.services.repertorize import UnknownRubricError, run_repertorization
-from app.services.search import search_remedies, search_rubrics
+from app.services.search import search_remedies, search_sentence
 
 router = APIRouter(tags=["repertory"])
 
 
-@router.get("/rubrics/search", response_model=list[RubricOut])
+@router.get("/rubrics/search", response_model=RubricSearchOut)
 def search(
-    q: Annotated[str, Query(max_length=200)],
+    q: Annotated[str, Query(max_length=500)],
     db: DbSession,
     settings: AppSettings,
-) -> list[RubricOut]:
-    """Find rubrics whose path contains every word of q."""
-    return [RubricOut(**vars(hit)) for hit in search_rubrics(db, q, settings.search_limit)]
+) -> RubricSearchOut:
+    """Find rubrics for each symptom in q (keywords or a sentence, English or Roman Urdu)."""
+    parts = search_sentence(
+        db,
+        q,
+        load_vocabulary(settings.vocabulary_path),
+        settings.search_limit,
+        settings.max_symptom_parts,
+    )
+    return RubricSearchOut(
+        parts=[
+            SymptomPartOut(
+                text=p.text,
+                words=p.words,
+                unknown_words=p.unknown_words,
+                all_words_matched=p.all_words_matched,
+                rubrics=[RubricOut(**vars(hit)) for hit in p.rubrics],
+            )
+            for p in parts
+        ]
+    )
 
 
 @router.post("/repertorize", response_model=RepertorizeResponse)

@@ -55,25 +55,58 @@ class TestNoLogin:
 
 
 class TestSearch:
-    def test_all_words_must_match(self, client):
-        r = client.get("/api/rubrics/search", params={"q": "head pain morning"})
-        assert [h["path"] for h in r.json()] == ["HEAD > Pain > morning"]
+    def parts(self, client, q: str) -> list[dict]:
+        r = client.get("/api/rubrics/search", params={"q": q})
+        assert r.status_code == 200
+        return r.json()["parts"]
+
+    def paths(self, part: dict) -> list[str]:
+        return [h["path"] for h in part["rubrics"]]
+
+    def test_all_words_match_only_full_matches(self, client):
+        [part] = self.parts(client, "head pain morning")
+        assert part["all_words_matched"] is True
+        assert self.paths(part) == ["HEAD > Pain > morning"]
 
     def test_case_insensitive_and_general_first(self, client):
-        paths = [h["path"] for h in client.get("/api/rubrics/search?q=NAUSEA").json()]
-        assert paths == ["STOMACH > Nausea", "STOMACH > Nausea > morning"]
+        [part] = self.parts(client, "NAUSEA")
+        assert self.paths(part) == ["STOMACH > Nausea", "STOMACH > Nausea > morning"]
+
+    def test_closest_matches_when_no_rubric_has_every_word(self, client):
+        [part] = self.parts(client, "nausea pain")
+        assert part["all_words_matched"] is False
+        assert "STOMACH > Nausea" in self.paths(part)
+        assert "HEAD > Pain" in self.paths(part)
+
+    def test_sentence_in_roman_urdu_is_split_and_translated(self, client):
+        first, second = self.parts(client, "mujhe sar dard hai aur neend nahi aati")
+        assert (first["text"], first["words"]) == ("mujhe sar dard hai", ["head", "pain"])
+        assert self.paths(first)[0] == "HEAD > Pain"
+        assert second["words"] == ["sleeplessness"]
+        assert self.paths(second)[0] == "SLEEP > Sleeplessness"
+
+    def test_unknown_words_reported_and_left_out(self, client):
+        [part] = self.parts(client, "head zzzz")
+        assert part["unknown_words"] == ["zzzz"]
+        assert part["all_words_matched"] is True
+        assert "HEAD > Pain" in self.paths(part)
 
     def test_remedy_count(self, client, session_factory):
-        hit = client.get("/api/rubrics/search?q=head pain morning").json()[0]
+        hit = self.parts(client, "head pain morning")[0]["rubrics"][0]
         with session_factory() as s:
             expected = len(
                 s.scalars(select(RubricRemedy).where(RubricRemedy.rubric_id == hit["id"])).all()
             )
         assert hit["remedy_count"] == expected
 
-    @pytest.mark.parametrize("q", ["", "   ", ">", "%", "zzzz"])
-    def test_empty_or_no_match(self, client, q):
-        assert client.get("/api/rubrics/search", params={"q": q}).json() == []
+    @pytest.mark.parametrize("q", ["", "   ", ">", "%", "ko hai"])
+    def test_nothing_to_search(self, client, q):
+        assert [p["rubrics"] for p in self.parts(client, q)] in ([], [[]])
+
+    def test_no_match(self, client):
+        [part] = self.parts(client, "zzzz")
+        assert part["unknown_words"] == ["zzzz"]
+        assert part["rubrics"] == []
 
 
 class TestRemedySearch:

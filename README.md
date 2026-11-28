@@ -106,13 +106,28 @@ cd frontend && npm run dev
 
 ### Using it
 
-1. Type a symptom (e.g. `head pain`) and tap **Add**.
+1. Type a symptom (e.g. `head pain`) or a whole sentence in English or Roman Urdu
+   (e.g. `raat ko ghabrahat aur pyaas bohat`) and tap **Add** on the right rubric.
+   A sentence is split into symptoms at commas, "and" and "aur"; each symptom shows the
+   repertory words it searched for and any word that was left out.
 2. Set **How important?** for each chosen symptom.
 3. The **Top remedies** list updates on its own. Tap **Read about this remedy** for the materia medica text.
 4. **Print / Save as PDF** prints the chosen symptoms, the results and the disclaimer.
 5. For the next patient, use **Clear all** (or reload the page).
 6. To read one remedy directly, type its name or abbreviation (e.g. `Bell.`) under
    **Look up a remedy** and tap it. Its Materia Medica (Boericke) text opens.
+
+### The word list (sentence search)
+
+`backend/data/vocabulary.csv` turns everyday and Roman Urdu words into the words the
+repertory uses (`sar dard` → `head pain`, `short height` → `dwarfishness`,
+`leucorrhoea` → `leucorrhea`) and marks filler words to ignore (`ko`, `hai`, `the`).
+No AI is involved: it is a plain lookup, longest phrase first. Words not in the list are
+searched as typed. If no rubric has every word, the closest rubrics are shown instead.
+
+**The list is a DRAFT and must be checked by the doctor.** It opens in Excel. Add a row
+`phrase,means` for a new word; leave `means` empty for a filler word. Restart the app
+after editing it.
 
 ## Tests & checks
 

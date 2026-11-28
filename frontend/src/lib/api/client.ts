@@ -4,6 +4,8 @@ import type { components, paths } from "./schema";
 
 /** Aliases of generated OpenAPI types (no hand-written duplicates). */
 export type Rubric = components["schemas"]["RubricOut"];
+export type RubricSearch = components["schemas"]["RubricSearchOut"];
+export type SymptomPart = components["schemas"]["SymptomPartOut"];
 export type RemedySummary = components["schemas"]["RemedyOut"];
 export type RemedyResult = components["schemas"]["RemedyResultOut"];
 export type RepertorizeResponse = components["schemas"]["RepertorizeResponse"];
@@ -26,7 +28,7 @@ function unwrap<T>(result: { data?: T; error?: unknown; response: Response }): T
   return result.data as T;
 }
 
-export async function searchRubrics(q: string, signal?: AbortSignal): Promise<Rubric[]> {
+export async function searchRubrics(q: string, signal?: AbortSignal): Promise<RubricSearch> {
   return unwrap(await client.GET("/api/rubrics/search", { params: { query: { q } }, signal }));
 }
 

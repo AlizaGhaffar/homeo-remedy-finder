@@ -1,0 +1,420 @@
+# DRAFT word list - the doctor must check it before relying on it.
+# Each row: a word or phrase people type (English or Roman Urdu) -> the repertory words to search for.
+# An empty "means" column marks a filler word that is ignored (ko, hai, the, ...).
+# Lines starting with # are notes. The longest matching phrase wins.
+phrase,means
+# --- British spellings -> spellings used in this repertory ---
+leucorrhoea,leucorrhea
+leukorrhea,leucorrhea
+leukorrhoea,leucorrhea
+diarrhoea,diarrhea
+oedema,edema
+haemorrhage,hemorrhage
+haemorrhoids,hemorrhoids
+anaemia,anemia
+anaemic,anemia
+oesophagus,esophagus
+faeces,feces
+foetid,fetid
+dysmenorrhoea,dysmenorrhea
+menstruation,menses
+# --- everyday English -> repertory words ---
+headache,head pain
+head ache,head pain
+stomach ache,stomach pain
+stomachache,stomach pain
+tummy ache,abdomen pain
+belly ache,abdomen pain
+toothache,teeth pain
+backache,back pain
+back ache,back pain
+sore throat,throat pain
+loose motion,diarrhea
+loose motions,diarrhea
+loose stool,diarrhea
+loose stools,diarrhea
+piles,hemorrhoids
+period,menses
+periods,menses
+insomnia,sleeplessness
+cannot sleep,sleeplessness
+can't sleep,sleeplessness
+no sleep,sleeplessness
+sleepless,sleeplessness
+bedwetting,urination involuntary night
+bed wetting,urination involuntary night
+short height,dwarfishness
+short stature,dwarfishness
+short heighted,dwarfishness
+dwarf,dwarfishness
+hair fall,hair falling
+hairfall,hair falling
+hair loss,hair falling
+fits,convulsions
+seizure,convulsions
+seizures,convulsions
+bloating,distension
+runny nose,coryza
+tiredness,weakness
+fatigue,weakness
+tired,weakness
+depression,sadness
+depressed,sadness
+sad,sadness
+worry,anxiety
+anxious,anxiety
+angry,anger
+jealousy,jealous
+forgetfulness,forgetful
+memory weak,memory weakness
+weak memory,memory weakness
+nightmares,dreams frightful
+nightmare,dreams frightful
+irritable,irritability
+restless,restlessness
+crying,weeping
+vomit,vomiting
+vomits,vomiting
+dizziness,vertigo
+dizzy,vertigo
+pimples,eruptions pimples
+itch,itching
+itchy,itching
+sweat,perspiration
+sweating,perspiration
+thirsty,thirst
+burning urine,urination burning
+painful urination,urination painful
+# --- Roman Urdu: body parts ---
+sar,head
+sir,head
+pet,abdomen
+pait,abdomen
+meda,stomach
+maida,stomach
+dil,heart
+seena,chest
+sina,chest
+chhati,chest
+chati,chest
+kamar,back
+gardan,neck
+gala,throat
+galay,throat
+aankh,eye
+aankhen,eye
+aankhon,eye
+ankh,eye
+kaan,ear
+kaanon,ear
+naak,nose
+daant,teeth
+dant,teeth
+danton,teeth
+munh,mouth
+moonh,mouth
+zuban,tongue
+zaban,tongue
+honth,lips
+hont,lips
+chehra,face
+chehre,face
+haath,hands
+hath,hands
+paon,feet
+paaon,feet
+pair,feet
+pairon,feet
+taang,legs
+tangen,legs
+tangon,legs
+ghutna,knee
+ghutne,knee
+ghutnon,knee
+jor,joints
+jod,joints
+jodon,joints
+joron,joints
+ungli,fingers
+ungliyan,fingers
+jild,skin
+baal,hair
+balon,hair
+# --- Roman Urdu: complaints ---
+sar dard,head pain
+sir dard,head pain
+pet dard,abdomen pain
+pait dard,abdomen pain
+kamar dard,back pain
+daant dard,teeth pain
+dant dard,teeth pain
+gala kharab,throat pain
+dard,pain
+chakkar,vertigo
+chakar,vertigo
+ulti,vomiting
+ultiyan,vomiting
+qay,vomiting
+matli,nausea
+ji machlana,nausea
+jee machlana,nausea
+dast,diarrhea
+qabz,constipation
+qabzi,constipation
+khansi,cough
+khaansi,cough
+bukhar,fever
+bukhaar,fever
+zukam,coryza
+zukaam,coryza
+nazla,coryza
+cheenk,sneezing
+cheenken,sneezing
+hichki,hiccough
+dakar,eructations
+dakaar,eructations
+gas,flatulence
+afara,distension
+tezabiyat,heartburn
+seene ki jalan,heartburn
+jalan,burning
+sujan,swelling
+soojan,swelling
+kharish,itching
+khujli,itching
+pasina,perspiration
+paseena,perspiration
+danay,eruptions
+daane,eruptions
+phunsi,eruptions pimples
+phunsiyan,eruptions pimples
+kil,acne
+keel,acne
+mahase,acne
+masse,warts
+massa,warts
+dhadkan,palpitation
+saans phoolna,respiration difficult
+saans ki takleef,respiration difficult
+dama,asthmatic
+behoshi,faintness
+kamzori,weakness
+kamzor,weakness
+thakan,weakness
+thakawat,weakness
+motapa,obesity
+dubla,emaciation
+dublapan,emaciation
+peeliya,jaundice
+yarqan,jaundice
+baal girna,hair falling
+baal girte,hair falling
+safed pani,leucorrhea
+likoria,leucorrhea
+mahwari,menses
+haiz,menses
+mc,menses
+peshab,urination
+pishab,urination
+khoon,hemorrhage
+qad chhota,dwarfishness
+chhota qad,dwarfishness
+chota qad,dwarfishness
+qad chota,dwarfishness
+kad chhota,dwarfishness
+chhota kad,dwarfishness
+neend,sleep
+neend nahi,sleeplessness
+neend nahin,sleeplessness
+neend na aana,sleeplessness
+neend nahi aati,sleeplessness
+be khwabi,sleeplessness
+bekhwabi,sleeplessness
+khwab,dreams
+khawab,dreams
+daraune khwab,dreams frightful
+pyaas,thirst
+pyas,thirst
+pyaas nahi,thirstless
+pyas nahi,thirstless
+bhook,appetite
+bhookh,appetite
+bhook nahi,appetite wanting
+bhookh nahi,appetite wanting
+# --- Roman Urdu: mind ---
+dar,fear
+darr,fear
+khauf,fear
+maut,death
+ghabrahat,anxiety
+ghabrahut,anxiety
+pareshani,anxiety
+fikr,anxiety
+bechaini,restlessness
+be chaini,restlessness
+ghussa,anger
+gussa,anger
+chirchira,irritability
+chirchirapan,irritability
+rona,weeping
+rone,weeping
+udasi,sadness
+udaas,sadness
+udas,sadness
+gham,grief
+sadma,grief
+hasad,jealous
+bhoolna,forgetful
+bhool jana,forgetful
+bhulakkar,forgetful
+akela,alone
+akelapan,alone
+tanhai,alone
+andhera,dark
+andheray,dark
+# --- Roman Urdu: time, weather, circumstances ---
+raat,night
+subah,morning
+subha,morning
+shaam,evening
+sham,evening
+dopahar,noon
+garmi,heat
+thand,cold
+sardi,cold
+barish,wet weather
+dhoop,sun
+chalna,walking
+chalne,walking
+letna,lying
+lete,lying
+khana,eating
+khane,eating
+khane ke baad,eating after
+bacha,children
+bachay,children
+bachon,children
+bachche,children
+# --- filler words (ignored) ---
+mujhe,
+mujh,
+mera,
+meri,
+mere,
+main,
+mein,
+hum,
+hamen,
+ko,
+ka,
+ki,
+ke,
+se,
+par,
+pe,
+hai,
+hain,
+he,
+tha,
+thi,
+thay,
+ho,
+hota,
+hoti,
+hote,
+hona,
+rehta,
+rehti,
+rehte,
+raha,
+rahi,
+lagta,
+lagti,
+lagte,
+bohat,
+bahut,
+bohot,
+zyada,
+ziada,
+kaafi,
+kafi,
+thora,
+thoda,
+bhi,
+to,
+ye,
+yeh,
+wo,
+woh,
+us,
+uski,
+uska,
+uske,
+iski,
+iska,
+jab,
+kya,
+nahi,
+nahin,
+na,
+aati,
+aata,
+jati,
+jata,
+jaati,
+jaata,
+karta,
+karti,
+mareez,
+mareeza,
+mariz,
+mariza,
+patient,
+i,
+me,
+my,
+she,
+her,
+his,
+him,
+they,
+their,
+have,
+has,
+had,
+is,
+are,
+was,
+were,
+am,
+be,
+been,
+the,
+a,
+an,
+of,
+very,
+much,
+lot,
+lots,
+feel,
+feels,
+feeling,
+get,
+gets,
+got,
+suffering,
+suffers,
+since,
+also,
+too,
+some,
+problem,
+problems,
+issue,
+issues,
+complaint,
+complains,
+when,
+or,
+ya,
