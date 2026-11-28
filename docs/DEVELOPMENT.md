@@ -8,10 +8,10 @@ shows the **top 8 remedies** with a score, % match, coverage and a 1–5 star ra
 
 > **The tool never prescribes.** It ranks remedies with fixed, transparent arithmetic.
 > The doctor makes the final decision. There is no AI/ML anywhere in this app.
+
 > 🔒 **No login.** On the computer the app runs only on `127.0.0.1`, so other devices on
-> the network cannot open it. It can also run online: see [Online on Vercel](#online-on-vercel-free). No patient data is saved:
-> (`127.0.0.1`); other devices on the network cannot open it. No patient data is saved:
-> the chosen symptoms live only in the open page.
+> the network cannot open it. It can also run online: see [Online on Vercel](#online-on-vercel-free).
+> No patient data is saved: the chosen symptoms live only in the open page.
 
 > 📚 **Real data comes from OOREP**: Repertorium Publicum (V. Polony 2008, GPL v3) and
 > Boericke's *Pocket Manual of Homoeopathic Materia Medica* (1906, public domain). Publicum
