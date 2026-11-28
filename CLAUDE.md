@@ -40,5 +40,5 @@ Decision-support web app for a homeopathy doctor. She enters a patient's symptom
 - Write tests for every scoring function before the UI uses it.
 - Keep functions small, typed, and documented. No dead code.
 - Never commit secrets. Use .env and provide .env.example.
-- Keep README.md updated with setup and run steps.
+- Keep README.md short (what the app does). Setup and run steps live in docs/DEVELOPMENT.md; keep it updated.
 - Show a medical disclaimer on every results page.
