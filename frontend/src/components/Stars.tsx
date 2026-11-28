@@ -4,8 +4,8 @@ const MAX_STARS = 5;
 export function Stars({ count }: { count: number }) {
   return (
     <span role="img" aria-label={`${count} out of ${MAX_STARS} stars`} className="text-xl leading-none">
-      <span className="text-amber-500">{"★".repeat(count)}</span>
-      <span className="text-muted-foreground/40">{"★".repeat(MAX_STARS - count)}</span>
+      <span className="text-star">{"★".repeat(count)}</span>
+      <span className="text-muted-foreground/25">{"★".repeat(MAX_STARS - count)}</span>
     </span>
   );
 }

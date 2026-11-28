@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { Panel, StepHeading } from "@/components/Panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
@@ -24,17 +25,17 @@ export function RubricSearch({ selectedIds, onAdd }: Props) {
   const state = useKeyedRequest(key, (signal) => searchRubrics(debounced, signal));
 
   return (
-    <section aria-labelledby="search-heading" className="flex flex-col gap-3">
-      <h2 id="search-heading" className="text-xl font-semibold">
-        1. Find symptoms
-      </h2>
+    <Panel labelledBy="search-heading">
+      <StepHeading id="search-heading" step={1}>
+        Find symptoms
+      </StepHeading>
       <Input
         type="search"
         aria-label="Search symptoms"
         placeholder="Type a symptom, e.g. head pain morning"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="h-14 bg-background text-lg md:text-lg"
+        className="h-14 rounded-xl bg-background px-4 text-lg md:text-lg"
       />
       <div aria-live="polite" className="text-base text-muted-foreground">
         {state.status === "loading" && "Searching…"}
@@ -49,7 +50,7 @@ export function RubricSearch({ selectedIds, onAdd }: Props) {
             return (
               <li
                 key={rubric.id}
-                className="flex items-center justify-between gap-3 rounded-lg border bg-background p-3"
+                className="flex items-center justify-between gap-3 rounded-xl border bg-background p-3 transition-colors hover:border-primary/40 hover:bg-accent/40"
               >
                 <div className="min-w-0">
                   <p className="text-base font-medium break-words">{rubric.path}</p>
@@ -68,6 +69,6 @@ export function RubricSearch({ selectedIds, onAdd }: Props) {
           })}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }

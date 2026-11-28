@@ -1,8 +1,10 @@
 "use client";
 
+import { Leaf, Printer } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Disclaimer } from "@/components/Disclaimer";
+import { Panel, StepHeading } from "@/components/Panel";
 import { PrintHeader } from "@/components/PrintHeader";
 import { RemedyInfoDialog } from "@/components/RemedyInfoDialog";
 import { RemedyLookup } from "@/components/RemedyLookup";
@@ -49,24 +51,39 @@ export function Repertorizer() {
   return (
     <div className="flex min-h-screen flex-col">
       {isSample && <SampleBanner />}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b bg-background px-4 py-3 print:hidden">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold">Remedy Finder</h1>
-          {datasetName && <p className="text-sm text-muted-foreground">Data source: {datasetName}</p>}
+      <header className="border-b bg-card/80 backdrop-blur print:hidden">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+          <div className="flex min-w-0 flex-1 basis-80 items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm"
+            >
+              <Leaf className="size-6" />
+            </span>
+            <div className="min-w-0">
+              <h1 className="font-heading text-3xl font-semibold tracking-tight text-primary">
+                Remedy Finder
+              </h1>
+              {datasetName && (
+                <p className="max-w-3xl text-sm text-muted-foreground">Data source: {datasetName}</p>
+              )}
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            onClick={() => window.print()}
+            disabled={!hasResults}
+            className="h-12 gap-2 rounded-xl px-5 text-base"
+          >
+            <Printer aria-hidden="true" className="size-5" />
+            Print / Save as PDF
+          </Button>
         </div>
-        <Button
-          variant="outline"
-          onClick={() => window.print()}
-          disabled={!hasResults}
-          className="h-12 px-5 text-base"
-        >
-          Print / Save as PDF
-        </Button>
       </header>
 
       <PrintHeader datasetName={datasetName} />
 
-      <main className="grid flex-1 gap-6 p-4 lg:grid-cols-2 print:block">
+      <main className="mx-auto grid w-full max-w-7xl flex-1 items-start gap-6 p-4 sm:p-6 lg:grid-cols-2 print:block print:p-0">
         <div className="flex flex-col gap-6">
           <div className="print:hidden">
             <RubricSearch selectedIds={selectedIds} onAdd={add} />
@@ -82,10 +99,10 @@ export function Repertorizer() {
           </div>
         </div>
 
-        <section aria-labelledby="results-heading" className="flex flex-col gap-3 print:mt-6">
-          <h2 id="results-heading" className="text-xl font-semibold">
-            3. Top remedies
-          </h2>
+        <Panel labelledBy="results-heading" className="print:mt-6">
+          <StepHeading id="results-heading" step={3}>
+            Top remedies
+          </StepHeading>
           <div aria-live="polite" className="text-base text-muted-foreground">
             {selected.length === 0 && "Choose one or more symptoms to see matching remedies."}
             {selected.length > 0 && results.status === "loading" && "Updating results…"}
@@ -98,7 +115,7 @@ export function Repertorizer() {
             <ResultsList results={results.data.results} onOpenRemedy={setOpenRemedyId} />
           )}
           <Disclaimer />
-        </section>
+        </Panel>
       </main>
 
       <RemedyInfoDialog remedyId={openRemedyId} onClose={() => setOpenRemedyId(null)} />

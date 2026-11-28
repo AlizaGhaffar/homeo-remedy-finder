@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { Panel, StepHeading } from "@/components/Panel";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
@@ -23,10 +24,8 @@ export function RemedyLookup({ onOpenRemedy }: Props) {
   const state = useKeyedRequest(key, (signal) => searchRemedies(debounced, signal));
 
   return (
-    <section aria-labelledby="lookup-heading" className="flex flex-col gap-3">
-      <h2 id="lookup-heading" className="text-xl font-semibold">
-        Look up a remedy
-      </h2>
+    <Panel labelledBy="lookup-heading" className="bg-secondary/50">
+      <StepHeading id="lookup-heading">Look up a remedy</StepHeading>
       <p className="text-base text-muted-foreground">
         Read the Materia Medica (Boericke) text of any remedy, without choosing symptoms.
       </p>
@@ -36,7 +35,7 @@ export function RemedyLookup({ onOpenRemedy }: Props) {
         placeholder="Type a remedy name, e.g. Belladonna or Bell."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="h-14 bg-background text-lg md:text-lg"
+        className="h-14 rounded-xl bg-background px-4 text-lg md:text-lg"
       />
       <div aria-live="polite" className="text-base text-muted-foreground">
         {state.status === "loading" && "Searching…"}
@@ -51,7 +50,7 @@ export function RemedyLookup({ onOpenRemedy }: Props) {
                 variant="outline"
                 onClick={() => onOpenRemedy(remedy.id)}
                 aria-label={`Read about ${remedy.name}`}
-                className="h-auto min-h-12 w-full justify-start gap-3 bg-background px-4 py-2 text-left text-base whitespace-normal"
+                className="h-auto min-h-12 w-full justify-start gap-3 rounded-xl bg-background px-4 hover:border-primary/40 hover:bg-accent/40 py-2 text-left text-base whitespace-normal"
               >
                 <span className="font-medium">{remedy.name}</span>
                 <span className="text-muted-foreground">{remedy.abbrev}</span>
@@ -60,6 +59,6 @@ export function RemedyLookup({ onOpenRemedy }: Props) {
           ))}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }
