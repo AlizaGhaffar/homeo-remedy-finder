@@ -87,6 +87,10 @@ SPOT_CHECK_RUBRICS: tuple[str, ...] = (
     "FEVER > heat in general",
 )
 
+# A last level made of only one of these words is a dangling preposition:
+# "fear > death > of" says the same as "fear > death".
+DANGLING_LEVELS = frozenset({"of", "for", "in", "from"})
+
 _COPY_HEADER = re.compile(r"^COPY public\.(\w+) \(([^)]*)\) FROM stdin;$")
 _ESCAPES = {"b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v", "\\": "\\"}
 
@@ -101,6 +105,7 @@ class ConversionResult:
     excluded_mm: list[str] = field(default_factory=list)
     malformed_rubrics: list[str] = field(default_factory=list)
     conflicting_grades: list[str] = field(default_factory=list)
+    duplicate_rubrics: list[str] = field(default_factory=list)
     skipped_grades: int = 0
 
 
@@ -232,6 +237,26 @@ def build_grades(
     return grades, conflicts, skipped
 
 
+def drop_duplicate_rubrics(grades: list[Grade]) -> tuple[list[Grade], list[str]]:
+    """Leave out rubrics like "fear > death > of" that copy their parent exactly.
+
+    A rubric is left out only if its last level is a dangling preposition
+    (DANGLING_LEVELS) and its parent rubric has exactly the same remedies with
+    exactly the same grades. Its sub-rubrics are kept: their paths are full text.
+    Returns the kept grades and the full paths of the rubrics left out.
+    """
+    by_rubric: dict[tuple[str, str], dict[str, int]] = {}
+    for chapter, rubric, abbrev, grade in grades:
+        by_rubric.setdefault((chapter, rubric), {})[abbrev] = grade
+    dropped: set[tuple[str, str]] = set()
+    for (chapter, rubric), remedies in by_rubric.items():
+        parent, sep, last = rubric.rpartition(PATH_SEPARATOR)
+        if sep and last in DANGLING_LEVELS and by_rubric.get((chapter, parent)) == remedies:
+            dropped.add((chapter, rubric))
+    kept = [g for g in grades if (g[0], g[1]) not in dropped]
+    return kept, sorted(f"{c}{PATH_SEPARATOR}{r}" for c, r in dropped)
+
+
 def convert_blocks(blocks: dict[str, list[Row]]) -> ConversionResult:
     """Turn parsed OOREP tables into remedies, Kent-style grades and materia medica."""
     remedies = {r["id"]: r for r in blocks["remedy"]}
@@ -240,6 +265,7 @@ def convert_blocks(blocks: dict[str, list[Row]]) -> ConversionResult:
     abbrev_of = {i: r["nameabbrev"] for i, r in remedies.items()}
     rows = [r for r in blocks["rubricremedy"] if r["abbrev"] == REPERTORY]
     grades, conflicts, skipped = build_grades(rows, paths, abbrev_of)
+    grades, duplicates = drop_duplicate_rubrics(grades)
     used = {r["remedyid"] for r in rows if r["rubricid"] in paths}
 
     mm_id = next(m["id"] for m in blocks["mminfo"] if m["abbrev"] == MATERIA_MEDICA)
@@ -276,7 +302,16 @@ def convert_blocks(blocks: dict[str, list[Row]]) -> ConversionResult:
         ((remedies[i]["nameabbrev"], remedies[i]["namelong"]) for i in used),
         key=lambda r: r[1].lower(),
     )
-    return ConversionResult(remedy_rows, grades, materia, excluded, malformed, conflicts, skipped)
+    return ConversionResult(
+        remedies=remedy_rows,
+        grades=grades,
+        materia_medica=materia,
+        excluded_mm=excluded,
+        malformed_rubrics=malformed,
+        conflicting_grades=conflicts,
+        skipped_grades=skipped,
+        duplicate_rubrics=duplicates,
+    )
 
 
 def spot_check_text(grades: list[tuple[str, str, str, int]], rubrics: Iterable[str]) -> str:
@@ -345,6 +380,10 @@ def convert_dump(dump: Path, out_dir: Path) -> ConversionResult:
         "",
         "Remedies listed twice in one rubric with different grades (left out):",
         *(f"  {line}" for line in result.conflicting_grades),
+        "",
+        "Rubrics left out because they only repeat their parent (same remedies, same grades),",
+        f"e.g. 'fear > death > of' next to 'fear > death': {len(result.duplicate_rubrics)}",
+        *(f"  {line}" for line in result.duplicate_rubrics),
     ]
     (out_dir / "conversion_report.txt").write_text("\n".join(report) + "\n", encoding="utf-8")
     return result

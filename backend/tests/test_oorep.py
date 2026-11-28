@@ -12,6 +12,7 @@ from app.importers.oorep import (
     build_rubric_paths,
     convert_blocks,
     convert_dump,
+    drop_duplicate_rubrics,
     heading_matches_remedy,
     ordered_sections,
     read_copy_blocks,
@@ -225,6 +226,43 @@ class TestConvert:
         assert grades == [("HEAD", "pain", "A.", 2)]
         assert conflicts == ["HEAD > pain: B. has grades [1, 3]"]
         assert skipped == 1
+
+    def test_duplicate_rubric_with_dangling_level_is_left_out(self):
+        grades = [
+            ("MIND", "fear > death", "Acon.", 3),
+            ("MIND", "fear > death", "Ars.", 2),
+            ("MIND", "fear > death > of", "Acon.", 3),
+            ("MIND", "fear > death > of", "Ars.", 2),
+            ("MIND", "fear > death > of > alone, when", "Ars.", 1),
+        ]
+        kept, dropped = drop_duplicate_rubrics(grades)
+        assert dropped == ["MIND > fear > death > of"]
+        assert kept == [grades[0], grades[1], grades[4]]
+
+    @pytest.mark.parametrize(
+        "child",
+        [
+            [("Acon.", 3), ("Ars.", 1)],  # one grade differs
+            [("Acon.", 3)],  # one remedy missing
+            [("Acon.", 3), ("Ars.", 2), ("Bell.", 1)],  # one remedy extra
+        ],
+    )
+    def test_rubric_kept_when_any_remedy_or_grade_differs(self, child):
+        parent = [("MIND", "fear > death", "Acon.", 3), ("MIND", "fear > death", "Ars.", 2)]
+        grades = parent + [("MIND", "fear > death > of", a, g) for a, g in child]
+        assert drop_duplicate_rubrics(grades) == (grades, [])
+
+    @pytest.mark.parametrize(
+        "grades",
+        [
+            [("HEAD", "pain", "Bell.", 3), ("HEAD", "pain > infant", "Bell.", 3)],  # not a word
+            [("HEAD", "pain > in", "Bell.", 3)],  # no parent rubric
+            [("HEAD", "pain", "Bell.", 3), ("CHEST", "pain > in", "Bell.", 3)],  # other chapter
+            [("HEAD", "in", "Bell.", 3)],  # top level: parent is the chapter
+        ],
+    )
+    def test_kept_without_exact_dangling_level_and_parent(self, grades):
+        assert drop_duplicate_rubrics(grades) == (grades, [])
 
     def test_spot_check_text(self):
         grades = [("HEAD", "pain", "Bry.", 1), ("HEAD", "pain", "Bell.", 3)]
