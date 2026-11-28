@@ -13,7 +13,7 @@ Decision-support web app for a homeopathy doctor. She enters a patient's symptom
 - Frontend: Next.js (App Router) + TypeScript + Tailwind CSS + shadcn/ui
 - Frontend talks to backend only via REST API. Scoring logic lives ONLY in the backend, never duplicated in the frontend.
 - API contract: FastAPI auto-generates OpenAPI; frontend uses generated TypeScript types from it. No hand-written duplicate types.
-- No login, local-only (127.0.0.1). Single user on the doctor's own computer; no patient data is stored.
+- No login. Runs on the doctor's computer (127.0.0.1), and also online on Vercel (backend + frontend, free plan) by the user's decision on 2026-11-28; the link is shared only with the doctor. No patient data is stored anywhere.
 - Monorepo layout: /backend and /frontend
 - Frontend tests: Vitest + React Testing Library; one Playwright e2e test for the main flow (search -> select rubrics -> see top 8).
 

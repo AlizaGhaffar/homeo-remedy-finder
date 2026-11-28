@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app/main.py": {
+      "excludeFiles": "{tests/**,data/sample/**,alembic/**,alembic.ini,openapi.json}"
+    }
+  }
+}

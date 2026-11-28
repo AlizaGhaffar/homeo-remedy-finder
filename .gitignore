@@ -53,3 +53,6 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+
+# Read-only copy of the real database, served by the Vercel deployment
+!backend/deploy/homeo.db

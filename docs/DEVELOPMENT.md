@@ -8,8 +8,8 @@ shows the **top 8 remedies** with a score, % match, coverage and a 1–5 star ra
 
 > **The tool never prescribes.** It ranks remedies with fixed, transparent arithmetic.
 > The doctor makes the final decision. There is no AI/ML anywhere in this app.
-
-> 🔒 **Local only, no login.** The app runs only on the doctor's own computer
+> 🔒 **No login.** On the computer the app runs only on `127.0.0.1`, so other devices on
+> the network cannot open it. It can also run online: see [Online on Vercel](#online-on-vercel-free). No patient data is saved:
 > (`127.0.0.1`); other devices on the network cannot open it. No patient data is saved:
 > the chosen symptoms live only in the open page.
 
@@ -210,6 +210,43 @@ load the same way: `python -m app.importers load path/to/dataset.json`.
 Every import checks every row first. If anything is wrong it changes nothing and reports the
 line. Otherwise it replaces all repertory data in one transaction. To go back to the SAMPLE
 data, run `python -m app.importers load-sample`.
+
+## Online on Vercel (free)
+
+The app can also run online, so the doctor can open it on her phone. It is two Vercel
+projects made from this one GitHub repository. There is **no login**: anyone with the link
+can open it, so share the link only with the doctor. No patient data is saved online either.
+
+The backend uses `backend/deploy/homeo.db`, a read-only copy of the real database
+(see [`backend/deploy/DATA_LICENSE.md`](../backend/deploy/DATA_LICENSE.md)).
+
+### 1. Backend
+
+1. On vercel.com, sign in with GitHub and choose **Add New → Project**.
+2. Import `homeo-remedy-finder`. Set **Root Directory** to `backend`.
+3. Under **Environment Variables** add:
+   - `DATABASE_URL` = `sqlite:///file:deploy/homeo.db?mode=ro&immutable=1&uri=true`
+4. Click **Deploy**. When it finishes, open `https://<backend-link>/api/health`. It should
+   show `{"status":"ok"}`. Copy the backend link.
+
+### 2. Frontend
+
+1. **Add New → Project** again and import the same repository. Set **Root Directory** to `frontend`.
+2. Under **Environment Variables** add:
+   - `BACKEND_URL` = the backend link from step 1 (for example `https://homeo-backend.vercel.app`, no `/` at the end)
+3. Click **Deploy**. The frontend link is the one to give the doctor.
+
+Every push to `main` on GitHub updates both projects on its own.
+
+### After loading new data
+
+The online app does not read `backend/homeo.db`. After loading new data on the computer, copy it
+to the deploy folder and push:
+
+```bash
+cp backend/homeo.db backend/deploy/homeo.db
+git add backend/deploy/homeo.db && git commit -m "data: update online database" && git push
+```
 
 ## Data licenses
 
